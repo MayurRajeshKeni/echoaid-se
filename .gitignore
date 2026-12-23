@@ -1,0 +1,34 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+env/
+.pytest_cache/
+.coverage
+
+# IDE / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Office temporary lock files
+~$*.docx
+~$*.xlsx
+~$*.pptx
+
+# EchoAid runtime artifacts (air-gapped local data)
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+chroma_db/
+logs/
+*.wav
+*.mp3
+*.m4a
+!samples/*.wav
+.env
