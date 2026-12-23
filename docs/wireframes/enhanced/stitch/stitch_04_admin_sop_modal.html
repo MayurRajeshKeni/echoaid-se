@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EchoAid Dispatcher HUD — Screen 04: Admin SOP Upload</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "on-tertiary-fixed": "#1b1b1b",
+            "on-background": "#1a1c1c",
+            "tertiary-container": "#1b1b1b",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed": "#e2e2e2",
+            "secondary-container": "#e2e2e2",
+            "on-error": "#ffffff",
+            "inverse-on-surface": "#f0f1f1",
+            "outline-variant": "#cfc4c5",
+            "error-container": "#ffdad6",
+            "surface-container-high": "#e8e8e8",
+            "primary": "#000000",
+            "inverse-surface": "#2f3131",
+            "surface-tint": "#5e5e5e",
+            "on-secondary-fixed": "#1b1b1b",
+            "surface-variant": "#e2e2e2",
+            "on-secondary-fixed-variant": "#474747",
+            "on-primary-fixed-variant": "#474747",
+            "on-tertiary-container": "#848484",
+            "surface-container": "#eeeeee",
+            "on-surface-variant": "#4c4546",
+            "primary-container": "#1b1b1b",
+            "on-error-container": "#93000a",
+            "tertiary": "#000000",
+            "tertiary-fixed": "#e2e2e2",
+            "outline": "#7e7576",
+            "surface-bright": "#f9f9f9",
+            "on-primary-fixed": "#1b1b1b",
+            "secondary": "#5e5e5e",
+            "on-secondary-container": "#646464",
+            "on-tertiary-fixed-variant": "#474747",
+            "on-surface": "#1a1c1c",
+            "surface-container-highest": "#e2e2e2",
+            "surface-container-lowest": "#ffffff",
+            "on-primary-container": "#848484",
+            "secondary-fixed-dim": "#c6c6c6",
+            "on-primary": "#ffffff",
+            "surface": "#f9f9f9",
+            "primary-fixed": "#e2e2e2",
+            "error": "#ba1a1a",
+            "surface-container-low": "#f3f3f4",
+            "tertiary-fixed-dim": "#c6c6c6",
+            "inverse-primary": "#c6c6c6",
+            "primary-fixed-dim": "#c6c6c6",
+            "surface-dim": "#dadada",
+            "on-secondary": "#ffffff",
+            "background": "#f9f9f9"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "0.5rem",
+            "space-sm": "0.5rem",
+            "margin": "0.75rem",
+            "space-xl": "1.5rem",
+            "space-md": "0.75rem",
+            "space-lg": "1rem",
+            "space-xs": "0.25rem"
+          },
+          "fontFamily": {
+            "label-md": ["JetBrains Mono"],
+            "headline-md": ["JetBrains Mono"],
+            "label-sm": ["JetBrains Mono"],
+            "label-lg": ["JetBrains Mono"],
+            "headline-sm": ["JetBrains Mono"],
+            "body-lg": ["Geist"],
+            "body-sm": ["Geist"],
+            "headline-lg": ["JetBrains Mono"],
+            "body-md": ["Geist"]
+          },
+          "fontSize": {
+            "label-md": ["11px", { "lineHeight": "14px", "letterSpacing": "0.06em", "fontWeight": "600" }],
+            "headline-md": ["18px", { "lineHeight": "22px", "letterSpacing": "-0.01em", "fontWeight": "700" }],
+            "label-sm": ["10px", { "lineHeight": "12px", "letterSpacing": "0.08em", "fontWeight": "600" }],
+            "label-lg": ["12px", { "lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600" }],
+            "headline-sm": ["14px", { "lineHeight": "18px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+            "body-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "body-sm": ["12px", { "lineHeight": "16px", "letterSpacing": "0em", "fontWeight": "400" }],
+            "headline-lg": ["24px", { "lineHeight": "28px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+            "body-md": ["13px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    * {
+      border-radius: 0px !important;
+      box-shadow: none !important;
+    }
+    .hatched-bar {
+      background-image: repeating-linear-gradient(
+        -45deg,
+        #000000,
+        #000000 3px,
+        #ffffff 3px,
+        #ffffff 6px
+      );
+    }
+    .material-symbols-outlined {
+      font-size: 16px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-primary font-body-md text-body-md w-[1440px] h-[810px] overflow-hidden flex flex-col border border-primary mx-auto">
+<!-- TopNavBar -->
+<header class="bg-surface-container-lowest dark:bg-primary text-primary dark:text-inverse-primary border-b border-primary dark:border-inverse-primary flex justify-between items-center w-full px-space-md py-space-xs shrink-0 h-[40px]">
+<div class="flex items-center gap-space-md">
+<span class="text-headline-sm font-headline-sm uppercase text-primary dark:text-on-primary">EchoAid Dispatcher HUD</span>
+<span class="text-label-md font-label-md text-on-surface-variant border-l border-primary pl-space-md">ECHOAID COMMAND CONSOLE | SCREEN 04: ADMIN SOP UPLOAD</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="bg-primary text-on-primary font-label-md text-label-md px-space-sm py-space-xs border border-primary">OFFLINE LOCAL MODE</span>
+</div>
+</header>
+<!-- Main Workspace Shell -->
+<div class="flex flex-1 overflow-hidden relative">
+<!-- SideNavBar -->
+<aside class="bg-surface-container-lowest dark:bg-primary text-primary dark:text-inverse-primary docked left-0 h-full w-[10%] min-w-[140px] rounded-none border-r border-primary dark:border-inverse-primary flex flex-col justify-between py-space-sm px-space-xs shrink-0 z-10">
+<div class="flex flex-col gap-space-md">
+<!-- Operator Header -->
+<div class="border border-primary p-space-xs flex flex-col gap-space-xs">
+<div class="flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm uppercase text-primary dark:text-on-primary">DISPATCHER</span>
+<span class="material-symbols-outlined text-primary">shield_person</span>
+</div>
+<span class="font-label-sm text-label-sm text-on-surface-variant">UNIT-01</span>
+</div>
+<!-- Navigation Tabs -->
+<nav class="flex flex-col gap-space-xs">
+<a class="text-on-surface dark:text-inverse-on-surface hover:bg-primary dark:hover:bg-inverse-primary hover:text-on-primary dark:hover:text-primary border border-primary p-space-xs flex items-center gap-space-xs font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">radio_button_checked</span>
+<span>[01] Live Intake</span>
+</a>
+<a class="text-on-surface dark:text-inverse-on-surface hover:bg-primary dark:hover:bg-inverse-primary hover:text-on-primary dark:hover:text-primary border border-primary p-space-xs flex items-center gap-space-xs font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">assignment</span>
+<span>[02] Ticket Review</span>
+</a>
+<a class="text-on-surface dark:text-inverse-on-surface hover:bg-primary dark:hover:bg-inverse-primary hover:text-on-primary dark:hover:text-primary border border-primary p-space-xs flex items-center gap-space-xs font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">checklist</span>
+<span>[03] SOP Checklist</span>
+</a>
+<a class="bg-primary dark:bg-inverse-primary text-on-primary dark:text-primary font-bold border border-primary p-space-xs flex items-center gap-space-xs font-label-md text-label-md" href="#">
+<span class="material-symbols-outlined">upload_file</span>
+<span>[04] Admin SOP Upload</span>
+</a>
+</nav>
+</div>
+<!-- Footer Tab -->
+<div class="border-t border-primary pt-space-xs">
+<div class="border border-primary p-space-xs flex items-center gap-space-xs font-label-sm text-label-sm text-on-surface">
+<span class="material-symbols-outlined">badge</span>
+<span>OPERATOR: ON DUTY</span>
+</div>
+</div>
+</aside>
+<!-- Dimmed Wireframe HUD Base Behind Modal -->
+<main class="flex-1 bg-surface-container-lowest p-space-md grid grid-cols-12 gap-gutter opacity-25 pointer-events-none select-none overflow-hidden">
+<!-- Left HUD Column -->
+<div class="col-span-4 border border-primary flex flex-col">
+<div class="border-b border-primary p-space-sm font-headline-sm text-headline-sm uppercase">LIVE INTAKE FEED</div>
+<div class="p-space-sm flex flex-col gap-space-xs">
+<div class="border border-primary p-space-xs font-label-sm text-label-sm">08:41:12 | P1 | UNIT-04 | GAS LEAK SECTOR 7</div>
+<div class="border border-primary p-space-xs font-label-sm text-label-sm">08:39:05 | P2 | UNIT-02 | STRUCTURAL COLLAPSE</div>
+<div class="border border-primary p-space-xs font-label-sm text-label-sm">08:34:50 | P1 | UNIT-01 | CHEM SPILL LAB B</div>
+<div class="border border-primary p-space-xs font-label-sm text-label-sm">08:28:19 | P3 | UNIT-06 | POWER GRID FAULT</div>
+</div>
+</div>
+<!-- Center HUD Column -->
+<div class="col-span-5 border border-primary flex flex-col">
+<div class="border-b border-primary p-space-sm font-headline-sm text-headline-sm uppercase">ACTIVE INCIDENT TELEMETRY</div>
+<div class="p-space-sm grid grid-cols-2 gap-space-xs">
+<div class="border border-primary p-space-sm h-24 font-label-sm text-label-sm">INCIDENT ID: INC-9042</div>
+<div class="border border-primary p-space-sm h-24 font-label-sm text-label-sm">SOP MATCH: 94.2%</div>
+<div class="col-span-2 border border-primary p-space-sm h-48 font-label-sm text-label-sm">DISPATCHER LOGS &amp; TRANSCRIPT</div>
+</div>
+</div>
+<!-- Right HUD Column -->
+<div class="col-span-3 border border-primary flex flex-col">
+<div class="border-b border-primary p-space-sm font-headline-sm text-headline-sm uppercase">UNIT STATUS MATRIX</div>
+<div class="p-space-sm grid grid-cols-4 gap-space-xs">
+<div class="border border-primary bg-primary text-on-primary p-space-xs text-center font-label-sm text-label-sm">U1</div>
+<div class="border border-primary p-space-xs text-center font-label-sm text-label-sm">U2</div>
+<div class="border border-primary bg-primary text-on-primary p-space-xs text-center font-label-sm text-label-sm">U3</div>
+<div class="border border-primary p-space-xs text-center font-label-sm text-label-sm">U4</div>
+</div>
+</div>
+</main>
+<!-- Centered Sharp-Cornered Modal Overlay -->
+<div class="absolute inset-0 flex items-center justify-center z-20 p-space-lg">
+<div class="w-[1140px] bg-surface-container-lowest border-[3px] border-primary flex flex-col">
+<!-- Modal Header -->
+<div class="border-b border-primary px-space-lg py-space-md flex items-start justify-between bg-surface-container-lowest">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center gap-space-md">
+<h1 class="font-headline-md text-headline-md text-primary">Upload &amp; Index Emergency SOP (Offline Local Store)</h1>
+<span class="bg-primary text-on-primary font-label-sm text-label-sm px-space-sm py-space-xs border border-primary">ROLE GATE: ADMIN</span>
+</div>
+<p class="font-label-md text-label-md text-on-surface-variant">Calls ingest_sop(file_path, category) -&gt; ChromaDB + SQLite SOP_Documents + Audit_Logs</p>
+</div>
+<button class="border border-primary bg-surface-container-lowest text-primary hover:bg-primary hover:text-on-primary font-headline-sm text-headline-sm w-7 h-7 flex items-center justify-center" type="button">X</button>
+</div>
+<!-- Modal Split Body (2 Columns) -->
+<div class="grid grid-cols-12 divide-x divide-primary">
+<!-- Left Column: Dropzone, Metadata, ChromaDB Status -->
+<div class="col-span-6 p-space-lg flex flex-col gap-space-md">
+<!-- 1. Dashed File Dropzone -->
+<div class="border border-dashed border-primary p-space-md flex flex-col items-center justify-center gap-space-xs bg-surface-container-lowest">
+<span class="material-symbols-outlined text-primary">upload_file</span>
+<span class="font-label-md text-label-md text-primary">DROP LOCAL .TXT / .PDF SOP FILE HERE OR CLICK TO BROWSE</span>
+<div class="mt-space-xs border border-primary bg-primary text-on-primary px-space-sm py-space-xs font-label-sm text-label-sm flex items-center gap-space-xs">
+<span class="material-symbols-outlined">description</span>
+<span>SOP_ChemSpill_v2.pdf (420 KB)</span>
+</div>
+</div>
+<!-- 2. Metadata Fields -->
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="col-span-2 flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm uppercase text-primary">SOP Title</label>
+<input class="w-full border border-primary bg-surface-container-lowest px-space-sm py-space-xs font-body-md text-body-md text-primary focus:outline-none focus:border-2" type="text" value="Chemical Spill &amp; Vapor Containment Protocol"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm uppercase text-primary">Category</label>
+<select class="w-full border border-primary bg-surface-container-lowest px-space-sm py-space-xs font-body-md text-body-md text-primary focus:outline-none focus:border-2">
+<option selected="">Gas Leak</option>
+<option>Fire / Hazmat</option>
+<option>Medical Trauma</option>
+<option>Structural Rescue</option>
+</select>
+</div>
+<div class="grid grid-cols-2 gap-space-sm">
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm uppercase text-primary">SOP ID</label>
+<input class="w-full border border-primary bg-surface-container-lowest px-space-sm py-space-xs font-label-md text-label-md text-primary focus:outline-none focus:border-2" type="text" value="SOP-CHEM-02"/>
+</div>
+<div class="flex flex-col gap-space-xs">
+<label class="font-label-sm text-label-sm uppercase text-primary">Version</label>
+<input class="w-full border border-primary bg-surface-container-lowest px-space-sm py-space-xs font-label-md text-label-md text-primary focus:outline-none focus:border-2" type="text" value="2.0"/>
+</div>
+</div>
+<div class="col-span-2 flex items-center gap-space-sm pt-space-xs">
+<div class="w-[14px] h-[14px] border border-primary bg-primary flex items-center justify-center">
+<span class="material-symbols-outlined text-on-primary" style="font-size: 12px;">check</span>
+</div>
+<span class="font-body-md text-body-md text-primary">Auto-extract checklist steps</span>
+</div>
+</div>
+<!-- 3. Inline Local ChromaDB Indexing Status Card -->
+<div class="border border-primary p-space-md flex flex-col gap-space-sm bg-surface-container-lowest">
+<div class="flex items-center justify-between border-b border-primary pb-space-xs">
+<span class="font-headline-sm text-headline-sm uppercase text-primary">LOCAL CHROMADB INDEXING STATUS</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">EMBEDDER: ALL-MINILM-L6-V2</span>
+</div>
+<!-- 3-Step Indicator -->
+<div class="flex items-center justify-between font-label-sm text-label-sm">
+<span class="border border-primary px-space-xs py-space-xs text-primary">1. Idle</span>
+<span class="text-primary">-&gt;</span>
+<span class="bg-primary text-on-primary border border-primary px-space-sm py-space-xs font-bold">2. Chunking &amp; Embedding Locally</span>
+<span class="text-primary">-&gt;</span>
+<span class="border border-primary px-space-xs py-space-xs text-on-surface-variant">3. Indexed</span>
+</div>
+<!-- Hatched Progress Bar -->
+<div class="flex flex-col gap-space-xs">
+<div class="w-full h-4 border border-primary bg-surface-container-lowest p-[1px]">
+<div class="h-full w-[71%] hatched-bar border-r border-primary"></div>
+</div>
+<div class="flex justify-between font-label-sm text-label-sm text-primary">
+<span>PROGRESS: 71%</span>
+<span>10/14 chunks, 380 ms</span>
+</div>
+</div>
+<!-- Dashed Completion Box -->
+<div class="border border-dashed border-primary p-space-xs font-label-sm text-label-sm text-primary bg-surface-container-lowest">
+                indexed_in_chroma = 1 | Audit_Logs action = SOP_UPLOADED
+              </div>
+</div>
+</div>
+<!-- Right Column: Compact SOP_Documents Table -->
+<div class="col-span-6 p-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between border-b border-primary pb-space-xs">
+<span class="font-headline-sm text-headline-sm uppercase text-primary">SQLITE: SOP_DOCUMENTS (OFFLINE STORE)</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">7 RECORDS</span>
+</div>
+<div class="border border-primary flex-1">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-primary bg-surface-container-lowest font-label-sm text-label-sm uppercase text-primary">
+<th class="py-space-xs px-space-sm border-r border-primary">FILENAME</th>
+<th class="py-space-xs px-space-sm border-r border-primary">CATEGORY</th>
+<th class="py-space-xs px-space-sm border-r border-primary">CHUNKS</th>
+<th class="py-space-xs px-space-sm">STATUS</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm divide-y divide-primary">
+<tr>
+<td class="py-space-sm px-space-sm border-r border-primary font-label-md text-label-md">SOP_Fire_ChemLab.pdf</td>
+<td class="py-space-sm px-space-sm border-r border-primary">Fire / Hazmat</td>
+<td class="py-space-sm px-space-sm border-r border-primary font-label-md text-label-md">18</td>
+<td class="py-space-sm px-space-sm font-label-sm text-label-sm">INDEXED</td>
+</tr>
+<tr>
+<td class="py-space-sm px-space-sm border-r border-primary font-label-md text-label-md">SOP_Trapped_Rescue.txt</td>
+<td class="py-space-sm px-space-sm border-r border-primary">Structural</td>
+<td class="py-space-sm px-space-sm border-r border-primary font-label-md text-label-md">12</td>
+<td class="py-space-sm px-space-sm font-label-sm text-label-sm">INDEXED</td>
+</tr>
+<tr>
+<td class="py-space-sm px-space-sm border-r border-primary font-label-md text-label-md">SOP_Cardiac_Trauma.pdf</td>
+<td class="py-space-sm px-space-sm border-r border-primary">Medical</td>
+<td class="py-space-sm px-space-sm border-r border-primary font-label-md text-label-md">24</td>
+<td class="py-space-sm px-space-sm font-label-sm text-label-sm">INDEXED</td>
+</tr>
+<tr>
+<td class="py-space-sm px-space-sm border-r border-primary font-label-md text-label-md">SOP_Flash_Flood.txt</td>
+<td class="py-space-sm px-space-sm border-r border-primary">Weather</td>
+<td class="py-space-sm px-space-sm border-r border-primary font-label-md text-label-md">9</td>
+<td class="py-space-sm px-space-sm font-label-sm text-label-sm">INDEXED</td>
+</tr>
+<tr>
+<td class="py-space-sm px-space-sm border-r border-primary font-label-md text-label-md">SOP_Gas_Leak_Kitchen.pdf</td>
+<td class="py-space-sm px-space-sm border-r border-primary">Gas Leak</td>
+<td class="py-space-sm px-space-sm border-r border-primary font-label-md text-label-md">11</td>
+<td class="py-space-sm px-space-sm font-label-sm text-label-sm">INDEXED</td>
+</tr>
+<tr>
+<td class="py-space-sm px-space-sm border-r border-primary font-label-md text-label-md">SOP_Earthquake_Zone.pdf</td>
+<td class="py-space-sm px-space-sm border-r border-primary">Seismic</td>
+<td class="py-space-sm px-space-sm border-r border-primary font-label-md text-label-md">21</td>
+<td class="py-space-sm px-space-sm font-label-sm text-label-sm">INDEXED</td>
+</tr>
+<tr class="bg-primary text-on-primary">
+<td class="py-space-sm px-space-sm border-r border-on-primary font-label-md text-label-md font-bold">SOP_ChemSpill_v2.pdf</td>
+<td class="py-space-sm px-space-sm border-r border-on-primary">Gas Leak</td>
+<td class="py-space-sm px-space-sm border-r border-on-primary font-label-md text-label-md">10/14</td>
+<td class="py-space-sm px-space-sm font-label-sm text-label-sm font-bold">[Indexing]</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</div>
+<!-- Modal Footer -->
+<div class="border-t border-primary px-space-lg py-space-md flex items-center justify-between bg-surface-container-lowest">
+<span class="font-label-md text-label-md text-on-surface-variant">Admin-only offline operation</span>
+<div class="flex items-center gap-space-sm">
+<button class="border border-primary bg-surface-container-lowest text-primary hover:bg-primary hover:text-on-primary font-label-md text-label-md uppercase px-space-md py-space-xs" type="button">Cancel</button>
+<button class="border border-primary bg-primary text-on-primary font-label-md text-label-md uppercase px-space-md py-space-xs" type="button">Upload &amp; Index Locally</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</body></html>

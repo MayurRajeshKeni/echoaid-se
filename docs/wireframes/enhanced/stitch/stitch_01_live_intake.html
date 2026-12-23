@@ -1,0 +1,582 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>EchoAid Dispatcher HUD — Screen 01: Live Intake &amp; Priority Queue</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&amp;family=JetBrains+Mono:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+  tailwind.config = {
+    darkMode: "class",
+    theme: {
+      extend: {
+        "colors": {
+          "on-secondary-fixed": "#1b1b1b",
+          "on-primary-fixed": "#1b1b1b",
+          "secondary-fixed": "#e2e2e2",
+          "on-error-container": "#93000a",
+          "on-secondary-container": "#646464",
+          "secondary-fixed-dim": "#c6c6c6",
+          "primary": "#000000",
+          "inverse-primary": "#c6c6c6",
+          "surface-variant": "#e2e2e2",
+          "tertiary-container": "#1b1b1b",
+          "surface-dim": "#dadada",
+          "inverse-surface": "#2f3131",
+          "on-surface-variant": "#4c4546",
+          "primary-fixed-dim": "#c6c6c6",
+          "surface-tint": "#5e5e5e",
+          "error": "#ba1a1a",
+          "surface-container": "#eeeeee",
+          "on-tertiary": "#ffffff",
+          "tertiary-fixed-dim": "#c6c6c6",
+          "tertiary": "#000000",
+          "primary-container": "#1b1b1b",
+          "surface": "#f9f9f9",
+          "on-primary": "#ffffff",
+          "surface-container-lowest": "#ffffff",
+          "surface-container-highest": "#e2e2e2",
+          "on-tertiary-fixed": "#1b1b1b",
+          "on-primary-container": "#848484",
+          "on-surface": "#1a1c1c",
+          "outline-variant": "#cfc4c5",
+          "surface-bright": "#f9f9f9",
+          "on-primary-fixed-variant": "#474747",
+          "on-error": "#ffffff",
+          "surface-container-low": "#f3f3f4",
+          "secondary": "#5e5e5e",
+          "outline": "#7e7576",
+          "on-tertiary-fixed-variant": "#474747",
+          "surface-container-high": "#e8e8e8",
+          "on-secondary": "#ffffff",
+          "background": "#f9f9f9",
+          "error-container": "#ffdad6",
+          "tertiary-fixed": "#e2e2e2",
+          "on-tertiary-container": "#848484",
+          "secondary-container": "#e2e2e2",
+          "primary-fixed": "#e2e2e2",
+          "inverse-on-surface": "#f0f1f1",
+          "on-secondary-fixed-variant": "#474747",
+          "on-background": "#1a1c1c"
+        },
+        "borderRadius": {
+          "DEFAULT": "0.25rem",
+          "lg": "0.5rem",
+          "xl": "0.75rem",
+          "full": "9999px"
+        },
+        "spacing": {
+          "space-md": "0.75rem",
+          "gutter": "0.5rem",
+          "space-xs": "0.25rem",
+          "space-lg": "1rem",
+          "margin": "0.75rem",
+          "space-sm": "0.5rem",
+          "space-xl": "1.5rem"
+        },
+        "fontFamily": {
+          "label-md": [
+            "JetBrains Mono"
+          ],
+          "label-sm": [
+            "JetBrains Mono"
+          ],
+          "headline-md": [
+            "JetBrains Mono"
+          ],
+          "headline-sm": [
+            "JetBrains Mono"
+          ],
+          "label-lg": [
+            "JetBrains Mono"
+          ],
+          "headline-lg": [
+            "JetBrains Mono"
+          ],
+          "body-md": [
+            "Geist"
+          ],
+          "body-lg": [
+            "Geist"
+          ],
+          "body-sm": [
+            "Geist"
+          ]
+        },
+        "fontSize": {
+          "label-md": [
+            "11px",
+            {
+              "lineHeight": "14px",
+              "letterSpacing": "0.06em",
+              "fontWeight": "600"
+            }
+          ],
+          "label-sm": [
+            "10px",
+            {
+              "lineHeight": "12px",
+              "letterSpacing": "0.08em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-md": [
+            "18px",
+            {
+              "lineHeight": "22px",
+              "letterSpacing": "-0.01em",
+              "fontWeight": "700"
+            }
+          ],
+          "headline-sm": [
+            "14px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "label-lg": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0.05em",
+              "fontWeight": "600"
+            }
+          ],
+          "headline-lg": [
+            "24px",
+            {
+              "lineHeight": "28px",
+              "letterSpacing": "-0.02em",
+              "fontWeight": "700"
+            }
+          ],
+          "body-md": [
+            "13px",
+            {
+              "lineHeight": "18px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "body-lg": [
+            "14px",
+            {
+              "lineHeight": "20px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ],
+          "body-sm": [
+            "12px",
+            {
+              "lineHeight": "16px",
+              "letterSpacing": "0em",
+              "fontWeight": "400"
+            }
+          ]
+        }
+      },
+    },
+  }
+</script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 20;
+      line-height: 1;
+    }
+    * {
+      box-sizing: border-box;
+    }
+  </style>
+</head>
+<body class="bg-surface-container-lowest text-primary font-body-md text-body-md antialiased overflow-x-hidden">
+<div class="flex w-full min-h-screen bg-surface-container-lowest">
+<!-- Left Vertical Navigation Rail (10% width) -->
+<aside class="w-[10%] min-w-[148px] shrink-0 bg-surface-container-lowest border-r border-primary flex flex-col justify-between py-space-sm px-space-xs rounded-none">
+<div class="flex flex-col gap-space-md">
+<!-- Rail Header -->
+<div class="border-b border-primary pb-space-sm px-space-xs">
+<div class="font-headline-sm text-headline-sm uppercase text-primary tracking-tight">DISPATCHER</div>
+<div class="font-label-sm text-label-sm text-secondary mt-space-xs">UNIT-01</div>
+</div>
+<!-- Navigation Links -->
+<nav aria-label="Primary Navigation" class="flex flex-col gap-space-xs">
+<a class="flex items-center gap-space-xs px-space-xs py-space-sm bg-primary text-on-primary font-bold font-label-md text-label-md rounded-none" href="#live-intake">
+<span class="material-symbols-outlined text-[15px]">radio_button_checked</span>
+<span>[01] Live Intake</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-xs py-space-sm text-on-surface hover:bg-primary hover:text-on-primary font-label-md text-label-md rounded-none transition-none" href="#ticket-review">
+<span class="material-symbols-outlined text-[15px]">assignment</span>
+<span>[02] Ticket Review</span>
+</a>
+<a class="flex items-center gap-space-xs px-space-xs py-space-sm text-on-surface hover:bg-primary hover:text-on-primary font-label-md text-label-md rounded-none transition-none" href="#sop-checklist">
+<span class="material-symbols-outlined text-[15px]">checklist</span>
+<span>[03] SOP Checklist</span>
+</a>
+<a class="flex flex-col gap-space-xs px-space-xs py-space-sm border border-dashed border-primary text-on-surface hover:bg-primary hover:text-on-primary font-label-md text-label-md rounded-none transition-none" href="#admin-sop-upload">
+<div class="flex items-center gap-space-xs">
+<span class="material-symbols-outlined text-[15px]">upload_file</span>
+<span>[04] Admin SOP Upload</span>
+</div>
+<span class="inline-block self-start px-space-xs py-[1px] border border-current font-label-sm text-label-sm uppercase">ADMIN</span>
+</a>
+</nav>
+</div>
+<!-- Bottom Operator Badge -->
+<div class="border-t border-primary pt-space-sm px-space-xs">
+<div class="flex items-center gap-space-xs mb-space-xs">
+<span class="material-symbols-outlined text-[15px]">badge</span>
+<span class="font-label-sm text-label-sm uppercase text-primary">OPERATOR: ON DUTY</span>
+</div>
+<div class="border border-primary p-space-xs bg-surface-container-lowest">
+<div class="font-label-md text-label-md text-primary">M. Keni</div>
+<div class="font-label-sm text-label-sm text-secondary">DSP-001</div>
+<div class="font-label-sm text-label-sm text-primary mt-[2px]">Role: DISPATCHER</div>
+</div>
+</div>
+</aside>
+<!-- Main Area (90% width) -->
+<div class="flex-1 flex flex-col min-w-0 bg-surface-container-lowest">
+<!-- Top Header Bar -->
+<header class="flex justify-between items-center w-full px-space-md py-space-xs border-b border-primary bg-surface-container-lowest rounded-none">
+<div class="flex items-center gap-space-sm">
+<span class="font-headline-sm text-headline-sm uppercase text-primary">EchoAid Command Console</span>
+<span class="font-label-md text-label-md text-secondary">|</span>
+<span class="font-label-md text-label-md text-primary">Screen 01: Live Intake &amp; Priority Queue</span>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="px-space-sm py-space-xs bg-primary text-on-primary font-label-md text-label-md uppercase rounded-none">OFFLINE LOCAL MODE</span>
+</div>
+</header>
+<!-- Main Workspace -->
+<main class="flex-1 flex flex-col gap-gutter p-margin bg-surface-container-lowest">
+<!-- Compact 4-Card Top KPI Strip -->
+<section aria-label="Key Performance Indicators" class="grid grid-cols-4 gap-gutter">
+<!-- KPI 1 -->
+<div class="border border-primary bg-surface-container-lowest p-space-sm flex flex-col justify-between rounded-none">
+<div class="font-label-sm text-label-sm uppercase text-secondary">ACTIVE QUEUE</div>
+<div class="flex items-baseline justify-between mt-space-xs">
+<span class="font-headline-lg text-headline-lg text-primary">4 tickets</span>
+<span class="font-label-sm text-label-sm border border-primary px-space-xs py-[1px]">LIVE</span>
+</div>
+</div>
+<!-- KPI 2 -->
+<div class="border border-primary bg-surface-container-lowest p-space-sm flex flex-col justify-between rounded-none">
+<div class="font-label-sm text-label-sm uppercase text-secondary">PENDING APPROVAL</div>
+<div class="flex items-baseline justify-between mt-space-xs">
+<span class="font-headline-lg text-headline-lg text-primary">2</span>
+<span class="font-label-sm text-label-sm bg-primary text-on-primary px-space-xs py-[1px]">ACTION REQ</span>
+</div>
+</div>
+<!-- KPI 3: Avg Latency with Monochrome Circular Ring Gauge -->
+<div class="border border-primary bg-surface-container-lowest p-space-sm flex items-center justify-between rounded-none">
+<div>
+<div class="font-label-sm text-label-sm uppercase text-secondary">AVG LATENCY</div>
+<div class="font-headline-lg text-headline-lg text-primary mt-space-xs">1,627 ms</div>
+<div class="font-label-sm text-label-sm text-secondary mt-[2px]">vs &lt; 2000 ms target</div>
+</div>
+<!-- Monochrome SVG Ring Gauge (1627 / 2000 = 81.35%) -->
+<div class="relative w-12 h-12 flex items-center justify-center shrink-0">
+<svg aria-hidden="true" class="w-12 h-12 -rotate-90" viewbox="0 0 44 44">
+<circle cx="22" cy="22" fill="none" r="18" stroke="#e2e2e2" stroke-width="3"></circle>
+<circle cx="22" cy="22" fill="none" r="18" stroke="#000000" stroke-dasharray="113.1" stroke-dashoffset="21.1" stroke-width="3"></circle>
+</svg>
+<span class="absolute font-label-sm text-label-sm text-primary">81%</span>
+</div>
+</div>
+<!-- KPI 4 -->
+<div class="border border-primary bg-surface-container-lowest p-space-sm flex flex-col justify-between rounded-none">
+<div class="font-label-sm text-label-sm uppercase text-secondary">LOCAL RUNTIME</div>
+<div class="font-label-lg text-label-lg text-primary mt-space-xs">SQLite 6 tables | ChromaDB 10 SOPs</div>
+<div class="font-label-sm text-label-sm text-secondary mt-[2px]">100% ON-DEVICE</div>
+</div>
+</section>
+<!-- Split 12-Column Body -->
+<section class="grid grid-cols-12 gap-gutter flex-1 min-h-0">
+<!-- Left Column (7 cols): Audio Intake, Voice Ring + VAD, Transcript, Latency -->
+<div class="col-span-7 flex flex-col gap-gutter min-h-0">
+<!-- 1. Audio Intake Card -->
+<div class="border border-primary bg-surface-container-lowest flex flex-col flex-1 rounded-none">
+<!-- Metadata Header -->
+<div class="border-b border-primary px-space-md py-space-xs flex items-center justify-between bg-surface-container-lowest">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="font-headline-sm text-headline-sm uppercase text-primary">AUDIO INTAKE</span>
+<span class="font-label-md text-label-md text-secondary">|</span>
+<span class="font-label-md text-label-md text-primary">call_id: CALL-20261223-001</span>
+<span class="font-label-md text-label-md text-secondary">|</span>
+<span class="font-label-md text-label-md text-primary">Duration: 00:05</span>
+<span class="font-label-md text-label-md text-secondary">|</span>
+<span class="font-label-md text-label-md text-primary">detected_language: en</span>
+</div>
+<span class="px-space-sm py-[2px] bg-primary text-on-primary font-label-sm text-label-sm uppercase rounded-none">Transcribing</span>
+</div>
+<!-- 2. Signature Monochrome Voice Ring + Silero VAD Waveform -->
+<div class="p-space-md border-b border-primary grid grid-cols-12 gap-space-md items-center">
+<!-- Voice Ring (5 cols) -->
+<div class="col-span-5 flex items-center justify-center border border-primary p-space-sm bg-surface-container-lowest relative">
+<div class="relative w-36 h-36 flex items-center justify-center">
+<svg aria-label="Voice Ring Listening and Transcribing" class="w-36 h-36" viewbox="0 0 144 144">
+<!-- Outer radial tick bars -->
+<g stroke="#000000" stroke-width="1">
+<line x1="72" x2="72" y1="4" y2="12"></line>
+<line x1="72" x2="72" y1="132" y2="140"></line>
+<line x1="4" x2="12" y1="72" y2="72"></line>
+<line x1="132" x2="140" y1="72" y2="72"></line>
+<line x1="24" x2="30" y1="24" y2="30"></line>
+<line x1="114" x2="120" y1="114" y2="120"></line>
+<line x1="120" x2="114" y1="24" y2="30"></line>
+<line x1="30" x2="24" y1="114" y2="120"></line>
+<line x1="46" x2="49" y1="9" y2="16"></line>
+<line x1="95" x2="98" y1="128" y2="135"></line>
+<line x1="9" x2="16" y1="46" y2="49"></line>
+<line x1="128" x2="135" y1="95" y2="98"></line>
+<line x1="98" x2="95" y1="9" y2="16"></line>
+<line x1="49" x2="46" y1="128" y2="135"></line>
+<line x1="9" x2="16" y1="98" y2="95"></line>
+<line x1="128" x2="135" y1="49" y2="46"></line>
+</g>
+<!-- Dashed outer arc (Transcribing state) -->
+<circle cx="72" cy="72" fill="none" r="54" stroke="#000000" stroke-dasharray="6 4" stroke-width="1.2"></circle>
+<!-- Concentric inner rings -->
+<circle cx="72" cy="72" fill="none" r="42" stroke="#000000" stroke-width="1"></circle>
+<circle cx="72" cy="72" fill="none" r="28" stroke="#000000" stroke-width="1.5"></circle>
+</svg>
+<div class="absolute flex flex-col items-center justify-center">
+<span class="material-symbols-outlined text-[22px] text-primary">mic</span>
+</div>
+</div>
+<div class="absolute bottom-1 left-2 font-label-sm text-label-sm uppercase text-secondary">LISTENING / TRANSCRIBING</div>
+</div>
+<!-- Silero VAD Bar Waveform & Speech Segments Track (7 cols) -->
+<div class="col-span-7 flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<span class="font-label-sm text-label-sm uppercase text-primary">SILERO VAD WAVEFORM</span>
+<span class="font-label-sm text-label-sm text-primary">00:03.4 / 00:05.0</span>
+</div>
+<!-- Waveform Bars + Playhead -->
+<div class="border border-primary p-space-xs bg-surface-container-lowest relative h-20 flex items-end gap-[3px]">
+<div class="w-1.5 bg-primary h-[20%]"></div>
+<div class="w-1.5 bg-primary h-[35%]"></div>
+<div class="w-1.5 bg-primary h-[65%]"></div>
+<div class="w-1.5 bg-primary h-[85%]"></div>
+<div class="w-1.5 bg-primary h-[50%]"></div>
+<div class="w-1.5 bg-primary h-[90%]"></div>
+<div class="w-1.5 bg-primary h-[70%]"></div>
+<div class="w-1.5 bg-primary h-[40%]"></div>
+<div class="w-1.5 bg-primary h-[25%]"></div>
+<div class="w-1.5 bg-primary h-[15%]"></div>
+<div class="w-1.5 bg-primary h-[55%]"></div>
+<div class="w-1.5 bg-primary h-[80%]"></div>
+<div class="w-1.5 bg-primary h-[95%]"></div>
+<div class="w-1.5 bg-primary h-[60%]"></div>
+<div class="w-1.5 bg-primary h-[75%]"></div>
+<div class="w-1.5 bg-primary h-[45%]"></div>
+<div class="w-1.5 bg-primary h-[30%]"></div>
+<div class="w-1.5 bg-primary h-[65%]"></div>
+<div class="w-1.5 bg-primary h-[50%]"></div>
+<div class="w-1.5 bg-surface-container-highest h-[15%]"></div>
+<div class="w-1.5 bg-surface-container-highest h-[10%]"></div>
+<div class="w-1.5 bg-surface-container-highest h-[10%]"></div>
+<div class="w-1.5 bg-surface-container-highest h-[12%]"></div>
+<div class="w-1.5 bg-surface-container-highest h-[10%]"></div>
+<!-- Playhead vertical line -->
+<div class="absolute top-0 bottom-0 left-[68%] w-[2px] bg-primary"></div>
+</div>
+<!-- Speech Segments Track Bar -->
+<div class="flex flex-col gap-[2px]">
+<div class="flex justify-between font-label-sm text-label-sm text-secondary">
+<span>speech_segments: Caller / Silero VAD</span>
+<span>2 SEGMENTS</span>
+</div>
+<div class="h-4 border border-primary bg-surface-container-lowest relative flex items-center">
+<div class="absolute left-[4%] w-[34%] h-full bg-primary"></div>
+<div class="absolute left-[46%] w-[38%] h-full bg-primary"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- 3. Live Bilingual Timestamped Transcript Stream -->
+<div class="flex-1 flex flex-col border-b border-primary">
+<div class="px-space-md py-space-xs border-b border-primary flex items-center justify-between bg-surface-container-low">
+<span class="font-headline-sm text-headline-sm uppercase text-primary">LIVE BILINGUAL TIMESTAMPED TRANSCRIPT STREAM</span>
+<span class="font-label-sm text-label-sm text-secondary">AUTO-SCROLL: ON</span>
+</div>
+<div class="divide-y divide-primary flex-1">
+<!-- Row 1 -->
+<div class="p-space-sm flex items-start justify-between gap-space-sm bg-surface-container-lowest">
+<div class="flex items-start gap-space-sm">
+<span class="font-label-md text-label-md bg-primary text-on-primary px-space-xs py-[1px] shrink-0">[00:00]</span>
+<div>
+<p class="font-body-md text-body-md text-primary font-medium">"Smoke and visible flames reported on Block B second floor stairwell, electrical panel sparking."</p>
+<p class="font-body-sm text-body-sm text-secondary mt-[2px]">SRC: EN | CALLER_01 | Entities: [Block B, second floor stairwell, electrical panel]</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm border border-primary px-space-xs py-[1px] shrink-0">conf: 0.96</span>
+</div>
+<!-- Row 2 -->
+<div class="p-space-sm flex items-start justify-between gap-space-sm bg-surface-container-lowest">
+<div class="flex items-start gap-space-sm">
+<span class="font-label-md text-label-md border border-primary text-primary px-space-xs py-[1px] shrink-0">[00:03]</span>
+<div>
+<p class="font-body-md text-body-md text-primary font-medium">"Two lab technicians still inside room B-204, visibility dropping fast."</p>
+<p class="font-body-sm text-body-sm text-secondary mt-[2px]">SRC: EN | CALLER_01 | Entities: [B-204, 2 technicians]</p>
+</div>
+</div>
+<span class="font-label-sm text-label-sm border border-primary px-space-xs py-[1px] shrink-0">conf: 0.92</span>
+</div>
+</div>
+</div>
+<!-- 4. Compact stage_latency_ms Breakdown Bar -->
+<div class="px-space-md py-space-xs bg-surface-container-lowest flex items-center justify-between gap-space-sm">
+<div class="flex items-center gap-space-sm font-label-md text-label-md text-primary">
+<span class="uppercase font-bold">stage_latency_ms:</span>
+<span>Capture (112 ms)</span>
+<span class="text-secondary">|</span>
+<span>VAD (84 ms)</span>
+<span class="text-secondary">|</span>
+<span>ASR (488 ms)</span>
+<span class="text-secondary">=</span>
+<span class="font-bold bg-primary text-on-primary px-space-xs py-[1px]">684.5 ms Mod 1</span>
+</div>
+<span class="font-label-sm text-label-sm text-secondary">(budget &lt; 2000 ms)</span>
+</div>
+</div>
+</div>
+<!-- Right Column (5 cols): Priority Incident Queue -->
+<div class="col-span-5 flex flex-col border border-primary bg-surface-container-lowest rounded-none">
+<!-- Queue Header -->
+<div class="px-space-md py-space-xs border-b border-primary flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm uppercase text-primary">PRIORITY INCIDENT QUEUE</span>
+<span class="font-label-sm text-label-sm text-secondary">SORT: SEVERITY DESC</span>
+</div>
+<!-- Tabbed State-Filter Bar -->
+<div class="px-space-xs py-space-xs border-b border-primary flex flex-wrap gap-[3px] bg-surface-container-low" id="state-filter-bar">
+<button class="filter-tab px-space-xs py-[2px] border border-primary bg-primary text-on-primary font-label-sm text-label-sm cursor-pointer" data-filter="All">All 4</button>
+<button class="filter-tab px-space-xs py-[2px] border border-primary bg-surface-container-lowest text-primary font-label-sm text-label-sm cursor-pointer hover:bg-primary hover:text-on-primary" data-filter="Listening">Listening 0</button>
+<button class="filter-tab px-space-xs py-[2px] border border-primary bg-surface-container-lowest text-primary font-label-sm text-label-sm cursor-pointer hover:bg-primary hover:text-on-primary" data-filter="Transcribing">Transcribing 1</button>
+<button class="filter-tab px-space-xs py-[2px] border border-primary bg-surface-container-lowest text-primary font-label-sm text-label-sm cursor-pointer hover:bg-primary hover:text-on-primary" data-filter="Extracting_Entities">Extracting_Entities 0</button>
+<button class="filter-tab px-space-xs py-[2px] border border-primary bg-surface-container-lowest text-primary font-label-sm text-label-sm cursor-pointer hover:bg-primary hover:text-on-primary" data-filter="SOP_Matched">SOP_Matched 1</button>
+<button class="filter-tab px-space-xs py-[2px] border border-primary bg-surface-container-lowest text-primary font-label-sm text-label-sm cursor-pointer hover:bg-primary hover:text-on-primary" data-filter="Pending_Approval">Pending_Approval 1</button>
+<button class="filter-tab px-space-xs py-[2px] border border-primary bg-surface-container-lowest text-primary font-label-sm text-label-sm cursor-pointer hover:bg-primary hover:text-on-primary" data-filter="Dispatched">Dispatched 1</button>
+<button class="filter-tab px-space-xs py-[2px] border border-primary bg-surface-container-lowest text-primary font-label-sm text-label-sm cursor-pointer hover:bg-primary hover:text-on-primary" data-filter="Resolved">Resolved 0</button>
+</div>
+<!-- Scrollable Severity-Sorted Ticket Cards -->
+<div class="flex-1 overflow-y-auto p-space-sm flex flex-col gap-space-xs" id="ticket-list">
+<!-- TKT-001 (Active 3px black border) -->
+<div class="ticket-card border-[3px] border-primary p-space-sm bg-surface-container-lowest cursor-pointer flex flex-col gap-space-xs" data-state="Transcribing">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-primary">TKT-001</span>
+<span class="px-space-xs py-[1px] bg-primary text-on-primary font-label-sm text-label-sm uppercase">CRITICAL</span>
+</div>
+<span class="px-space-xs py-[1px] border border-primary bg-primary text-on-primary font-label-sm text-label-sm">Transcribing</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-primary">Fire Block B</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-secondary">
+<span>CALL-20261223-001</span>
+<span>00:05 | EN</span>
+</div>
+</div>
+<!-- TKT-002 -->
+<div class="ticket-card border border-primary p-space-sm bg-surface-container-lowest cursor-pointer flex flex-col gap-space-xs hover:bg-surface-container-low" data-state="SOP_Matched">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-primary">TKT-002</span>
+<span class="px-space-xs py-[1px] border border-primary text-primary font-label-sm text-label-sm uppercase font-bold">HIGH</span>
+</div>
+<span class="px-space-xs py-[1px] border border-primary text-primary font-label-sm text-label-sm">SOP_Matched</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-primary">Gas Leak Hostel C</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-secondary">
+<span>CALL-20261223-000</span>
+<span>00:42 | EN</span>
+</div>
+</div>
+<!-- TKT-003 -->
+<div class="ticket-card border border-primary p-space-sm bg-surface-container-lowest cursor-pointer flex flex-col gap-space-xs hover:bg-surface-container-low" data-state="Pending_Approval">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-primary">TKT-003</span>
+<span class="px-space-xs py-[1px] border border-primary text-primary font-label-sm text-label-sm uppercase">MEDIUM</span>
+</div>
+<span class="px-space-xs py-[1px] border border-primary text-primary font-label-sm text-label-sm">Pending_Approval</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-primary">Medical Main Gate</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-secondary">
+<span>CALL-20261222-098</span>
+<span>01:15 | EN</span>
+</div>
+</div>
+<!-- TKT-004 -->
+<div class="ticket-card border border-primary p-space-sm bg-surface-container-lowest cursor-pointer flex flex-col gap-space-xs hover:bg-surface-container-low" data-state="Dispatched">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-space-xs">
+<span class="font-label-md text-label-md font-bold text-primary">TKT-004</span>
+<span class="px-space-xs py-[1px] border border-primary text-secondary font-label-sm text-label-sm uppercase">LOW</span>
+</div>
+<span class="px-space-xs py-[1px] border border-primary text-primary font-label-sm text-label-sm">Dispatched</span>
+</div>
+<div class="font-headline-sm text-headline-sm text-primary">Flood West Drain</div>
+<div class="flex items-center justify-between font-label-sm text-label-sm text-secondary">
+<span>CALL-20261222-094</span>
+<span>02:08 | EN</span>
+</div>
+</div>
+</div>
+<!-- Bottom Action Button -->
+<div class="p-space-sm border-t border-primary bg-surface-container-lowest">
+<button class="w-full py-space-sm px-space-md bg-primary text-on-primary border border-primary font-label-md text-label-md uppercase tracking-wider hover:bg-surface-container-lowest hover:text-primary cursor-pointer rounded-none" type="button">
+                Open Selected Ticket → Screen 02
+              </button>
+</div>
+</div>
+</section>
+</main>
+</div>
+</div>
+<script>
+    (function () {
+      const filterButtons = document.querySelectorAll('.filter-tab');
+      const ticketCards = document.querySelectorAll('.ticket-card');
+
+      filterButtons.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          filterButtons.forEach((b) => {
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-container-lowest', 'text-primary');
+          });
+          btn.classList.remove('bg-surface-container-lowest', 'text-primary');
+          btn.classList.add('bg-primary', 'text-on-primary');
+
+          const filter = btn.getAttribute('data-filter');
+          ticketCards.forEach((card) => {
+            const state = card.getAttribute('data-state');
+            if (filter === 'All' || state === filter) {
+              card.style.display = 'flex';
+            } else {
+              card.style.display = 'none';
+            }
+          });
+        });
+      });
+
+      ticketCards.forEach((card) => {
+        card.addEventListener('click', () => {
+          ticketCards.forEach((c) => {
+            c.classList.remove('border-[3px]');
+            c.classList.add('border');
+          });
+          card.classList.remove('border');
+          card.classList.add('border-[3px]');
+        });
+      });
+    })();
+  </script>
+</body></html>
