@@ -17,7 +17,7 @@ Offline, real-time voice intelligence prototype for emergency dispatchers and fi
 
 - [`CONTRACTS.md`](CONTRACTS.md) — Exact JSON payloads passed between Module 1 → Module 2 and Module 2 → Module 3.
 - [`SCHEMA_AND_STATES.md`](SCHEMA_AND_STATES.md) — Confirmed 6-table 3NF SQLite schema, 7 ticket state names, and transition guards.
-- [`docs/wireframes/`](docs/wireframes/) — Hand-sketched 4-screen Dispatcher HUD wireframes (Exp 10 handoff for Aadesh).
+- [`docs/wireframes/enhanced/`](docs/wireframes/enhanced/) — Final monochrome 4-screen Dispatcher HUD wireframes, Voice Ring reference, and `SKETCH_BLUEPRINT.md` (Exp 10 handoff for Aadesh).
 - [`docs/wbs/`](docs/wbs/) — Zoomed Process WBS branch `1.1 Planning and Risk Management` PNG.
 
 ## Module Quick Summary
