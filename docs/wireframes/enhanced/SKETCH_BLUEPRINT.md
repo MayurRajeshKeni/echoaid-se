@@ -43,8 +43,8 @@ Draw the **inner mic icon** at the center first (vertical rounded capsule + `U` 
 
 | State | Inner Mic Circle (`0.45R`) | Mid Ring (`0.72R`) | Outer Ring (`1.00R`) | Tick Pattern | Exact Meaning |
 | --- | --- | --- | --- | --- | --- |
-| **Idle** | Solid bold | Solid thin (`0.3 mm` gray/light) | **None** (leave blank) | **None** | Silero VAD armed, waiting for audio |
-| **Listening** | Solid bold | Solid thin (`0.3 mm`) | **2 dashed arcs** (`110°` drawn, `70°` gap, left/right) | **24 short radial ticks** every `15°` outside `0.72R` (longer ticks at `0°/90°/180°/270°`) | Active speech detected (`Ticket: Listening`) |
+| **Idle** *(VAD standby)* | Solid bold | Solid thin (`0.3 mm` gray/light) | **None** (leave blank) | **None** | Audio-engine standby **before** ticket state `1. Listening` |
+| **Listening** | Solid bold | Solid thin (`0.3 mm`) | **2 dashed arcs** (`110°` dashed spans, left/right, `12°` dash / `8°` gap) | **24 short radial ticks** every `15°` outside `0.72R` (longer ticks at `0°/90°/180°/270°`) | Active speech detected (`Ticket: Listening`) |
 | **Transcribing** | Solid bold | **Bold partial arc (~68%)** clockwise from 12 o'clock + thin faint remainder | **Full dashed ring** (`12°` dash / `8°` gap) | Short progress ticks along the bold `68%` arc | `faster-whisper` decoding (`Ticket: Transcribing`) |
 
 ---
@@ -57,21 +57,21 @@ Draw the **inner mic icon** at the center first (vertical rounded capsule + `U` 
   1. Outer 16:9 frame + left rail (`11%`) + header (`7%`) + bottom local-stack bar (`4%`).
   2. **4 equal KPI boxes** across top (`25%` each):
      - `ACTIVE QUEUE` → `04` (`Sorted: CRITICAL → LOW`)
-     - `PENDING APPROVAL` → `02` (`HITL review required`)
+     - `PENDING APPROVAL` → `01` (`HITL review required (TKT-001)`)
      - `AVG E2E LATENCY` → `1,627 ms` (`Target: < 2000 ms (int8)`) + **SLA ring gauge** (`81%` filled arc)
-     - `OFFLINE LOCAL NODE` → `AIR-GAPPED` (`SQLite 6 tbls • 0 cloud calls`) + solid `LOCAL` pill
+     - `OFFLINE LOCAL NODE` → `OFFLINE LOCAL` (`100% on-device • SQLite 6 tbls`) + solid `LOCAL` pill
   3. **Left top (`~41%` body h) — Audio Intake Card:**
-     - Header bar: `AUDIO INTAKE | call_id: CALL-20261223-001 | dur: 00:05 | detected_language: en` + pill `Transcribing`.
-     - Sub-split: left `30%` = **Voice Ring** (`Listening` active pill, `Idle`, dashed `ASR`); right `70%` = buttons `● Stop / Mic` (solid), `Load .WAV Clip`, pill `lang: en / hi / ta`, **Silero VAD Waveform** (vertical bars + playhead triangle at `00:03.42`), **2 `SPEECH_SEGMENTS` horizontal tracks** (`Caller` = solid blocks; `VAD Gate` = hatched blocks) with timestamps `00:00 | 00:03.42 | 00:05`.
+     - Header bar: `AUDIO INTAKE | call_id: CALL-20261223-004 (TKT-004) | dur: 00:05 | detected_language: hi` + pill `Listening`.
+     - Sub-split: left `30%` = **Voice Ring** (mini-pills: `Idle`, `Listening` active solid, dashed `Transcribing`); right `70%` = buttons `● Stop / Mic` (solid), `Load .WAV Clip`, pill `lang: en / hi`, **Silero VAD Waveform** (vertical bars + playhead triangle at `00:03.42`), **2 `SPEECH_SEGMENTS` horizontal tracks** (`Caller` = solid blocks; `VAD Gate` = hatched blocks) with timestamps `00:00 | 00:03.42 | 00:05`.
   4. **Left middle (`~43%` body h) — Live Transcript Stream:**
-     - Stacked cards with timestamps: `[00:00 – 00:03]` (`conf: 0.94`, bold active border) and `[00:03 – 00:05]` (`conf: 0.91`).
+     - Stacked bilingual cards with timestamps: `[00:00 – 00:03]` (`conf: 0.94 | lang: hi`, romanized Hindi, bold active border) and `[00:03 – 00:05]` (`conf: 0.91 | lang: en`).
      - Footer note: `emits Mod 1 JSON (call_id, transcript, detected_language, speech_segments, stage_latency_ms)`.
   5. **Left bottom (`~14%` body h) — `stage_latency_ms` Breakdown Bar:**
      - Single horizontal bar segmented: **■ Capture (`112 ms`)** | **▤ Silero VAD (`84 ms`)** | **□ faster-whisper ASR (`488.5 ms`)** + `684.5 / 2000 ms`.
   6. **Right full height (`5/12`) — Priority Incident Queue (`Dispatch_Tickets`):**
      - Header + `SORT: SEV ↓`.
-     - 2-row **tabbed state-filter bar** with inline counts for **all 7 states**: Row 1 `All (4)` (solid), `Pending_Approval (1)`, `SOP_Matched (1)`, `Transcribing (1)`; Row 2 (dashed) `Listening (0)`, `Extracting_Entities (0)`, `Dispatched (1)`, `Resolved (0)`.
-     - 4 stacked ticket cards (`TKT-001` CRITICAL bold `3px` active border, `TKT-002` HIGH, `TKT-003` MEDIUM, `TKT-004` LOW) + thin scrollbar strip on right.
+     - 2-row **tabbed state-filter bar** with inline counts for **all 7 states** (sums to 4): Row 1 `All (4)` (solid), `Pending_Approval (1)`, `SOP_Matched (1)`, `Listening (1)`; Row 2 (dashed) `Transcribing (0)`, `Extracting_Entities (0)`, `Dispatched (1)`, `Resolved (0)`.
+     - 4 stacked ticket cards (`TKT-001` CRITICAL `Pending_Approval` bold `3px` selected for Screen 02, `TKT-002` HIGH `SOP_Matched`, `TKT-003` MEDIUM `Dispatched`, `TKT-004` LOW `Listening` synced to Audio Intake!) + thin scrollbar strip on right.
      - Bottom solid primary button: `Open Selected Ticket (TKT-001) → Screen 02: Ticket Review`.
 
 ### Screen 02 — Ticket Review + Manual Severity Override
@@ -86,12 +86,12 @@ Draw the **inner mic icon** at the center first (vertical rounded capsule + `U` 
   4. **Left bottom (`~50%` body h) — Bold HITL Severity Override Panel:**
      - Solid black header strip: `[!] HUMAN-IN-THE-LOOP SEVERITY OVERRIDE — overrideSeverity / logAudit()`.
      - 4-option horizontal selector: `● CRITICAL` (solid), `○ HIGH`, `○ MEDIUM`, `○ LOW`.
-     - Mandatory reason textarea (`Audit_Logs.reason`).
-     - **Inline Confirmation Box** (thick left bar): `Pending_Approval → Pending_Approval`, checks `[OK] reason  [OK] changed  [ ] confirm click`, right-aligned solid button `Confirm Override & Log`.
+     - Mandatory reason textarea (`Audit_Logs.reason`): `"Caller confirmed 2 students trapped near flammable lab chemicals."` (identical text in timeline card!).
+     - **Inline Confirmation Box** (thick left bar): `Pending_Approval → Pending_Approval`, checks `[OK] reason  [OK] changed  [OK] confirmed (logged)`, right-aligned solid button `Update Override & Log`.
   5. Bottom nav dual buttons: `← 01: Back to Queue` | `Proceed to 03: SOP Checklist →`.
-  6. **Right full height (`5/12`) — Vertical Dot `Audit_Logs` Timeline:**
+  6. **Right full height (`5/12`) — Vertical Dot `Audit_Logs` Timeline (IST timestamps):**
      - One continuous vertical line (`spine`) on left with 4 circle nodes (`○`, `○`, `●`, `○`).
-     - 4 stacked event cards: `TICKET_CREATED` (`SYSTEM`), `TRIAGE_INGESTED` (`SYSTEM`), **`SEVERITY_OVERRIDE`** (`DSP-001`, bold border, filled black dot `●`, `HIGH → CRITICAL`), and dashed `SOP_VERIFIED → DISPATCHED` (`NEXT EVENT`).
+     - 4 stacked event cards: `TICKET_CREATED` (`SYSTEM | (automated)`), `TRIAGE_INGESTED` (`SYSTEM | (automated)`), **`SEVERITY_OVERRIDE (logged)`** (`DSP-001 | Dispatcher FK: DSP-001`, bold border, filled black dot `●`, `HIGH → CRITICAL`, matching reason word-for-word), and dashed `SOP_VERIFIED → DISPATCHED` (`DSP-001 | Dispatcher FK: DSP-001`, `NEXT EVENT`).
      - Compact bottom `TABLE SYNC` box citing `Dispatch_Tickets`, `Incidents`, `Audit_Logs`.
 
 ### Screen 03 — Interactive SOP Checklist
@@ -108,8 +108,8 @@ Draw the **inner mic icon** at the center first (vertical rounded capsule + `U` 
   7. **Right column (`4/12`):**
      - **Circular Progress Ring** (`4 / 6` filled `67%`) + **6-segment progress bar** (4 black, 2 white).
      - `DISPATCHER NOTES (optional)` box.
-     - Read-only `CAD-COMPATIBLE JSON PREVIEW` (`ticket_id`, `call_id`, `hazard_type`, `location`, `predicted_severity`, `final_severity`, `confidence`, `primary_sop_id`, `sop_verified`, `ticket_state`, `total_latency_ms`).
-     - Bottom button: `Preview / Export CAD JSON (Local File)`.
+     - Read-only `CAD-COMPATIBLE JSON PREVIEW` (`ticket_id`, `call_id`, `hazard_type`, `location`, `predicted_severity`, `final_severity`, `overridden_by`, `override_reason`, `confidence`, `primary_sop_id`, `sop_verified`, `ticket_state`, `total_latency_ms`).
+     - Bottom button: `Copy JSON Preview (No Export)` (does **not** export until `[sopVerified]` unlocks the guarded button).
 
 ### Screen 04 — Admin SOP Upload Modal
 - **Inner Split:** Dimmed 3-column wireframe skeleton backdrop + **Centered Modal Overlay (`~76%` w × `~88%` h, bold `3px` border, NO shadow)**.
@@ -124,7 +124,7 @@ Draw the **inner mic icon** at the center first (vertical rounded capsule + `U` 
      - **Hatched progress bar** (~71% filled, `Chunks: 10 / 14 • 380 ms elapsed`).
      - Dashed completion preview: `[OK] ON COMPLETION: indexed_in_chroma = 1 | Audit_Logs action = 'SOP_UPLOADED', uploaded_by = 'DSP-001'`.
   6. **Right full height:** `SOP_DOCUMENTS (10 Indexed Offline)` table with black header row (`FILENAME | CATEGORY | CHUNKS | STATUS`) and 7 rows (6 `Indexed` + active bold `SOP_ChemSpill_v2.pdf` `10/14` solid pill `Indexing`).
-  7. Modal footer: `Cancel` (secondary) | `Upload & Index Locally` (solid primary).
+  7. Modal footer: `Cancel` (secondary) | `Indexing... (10/14)` (hatched/dashed disabled while mid-indexing!).
 
 ---
 
