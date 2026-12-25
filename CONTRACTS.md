@@ -13,7 +13,7 @@ Produced by `1_audio_stt_engine/` (Silero VAD + `faster-whisper` multilingual `i
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `call_id` | `string` | Yes | Unique call correlation ID (e.g., `"CALL-20261223-001"` or UUIDv4). |
+| `call_id` | `string` | Yes | Unique call correlation ID (e.g., `"CALL-001"` or UUIDv4). |
 | `transcript` | `string` | Yes | Full UTF-8 stitched transcript of detected speech for the call chunk. |
 | `detected_language` | `string` | Yes | ISO-639-1 language code from `faster-whisper` (e.g., `"en"`, `"hi"`, `"ta"`). |
 | `speech_segments` | `array<object>` | Yes | Time-stamped VAD/ASR segments (`start_ms`, `end_ms`, `text`, `confidence`). |
@@ -32,7 +32,7 @@ Produced by `1_audio_stt_engine/` (Silero VAD + `faster-whisper` multilingual `i
 
 ```json
 {
-  "call_id": "CALL-20261223-001",
+  "call_id": "CALL-001",
   "transcript": "There is heavy smoke and fire on the second floor of Block B near the chemistry lab. Two students are trapped.",
   "detected_language": "en",
   "speech_segments": [
@@ -99,7 +99,7 @@ Produced by `2_llm_sop_rag/` (local Ollama structured extraction + ChromaDB SOP 
       "checklist_steps": [
         "Confirm caller safety and exact floor/room number.",
         "Ask whether chemicals or gas cylinders are near the fire.",
-        "Dispatch fire engine and hazmat-capable unit.",
+        "Stage fire engine and hazmat-capable unit on standby.",
         "Instruct occupants to avoid elevators and seal doors from smoke."
       ]
     },

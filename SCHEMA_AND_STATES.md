@@ -21,14 +21,14 @@ Stores operator and admin identities for HITL actions and SOP uploads.
 | `badge_code` | `TEXT` | `NOT NULL UNIQUE` | Login/operator identifier |
 | `role` | `TEXT` | `NOT NULL CHECK(role IN ('DISPATCHER','ADMIN'))` | Gates Admin SOP Upload modal |
 | `is_active` | `INTEGER` | `NOT NULL DEFAULT 1` | `1` = active, `0` = disabled |
-| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC timestamp |
+| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 local timestamp (IST, +05:30) |
 
 ### 1.2 `Incidents`
 Core structured emergency record derived from Module 2 output + human override.
 
 | Column | SQLite Type | Constraints | Notes |
 | --- | --- | --- | --- |
-| `incident_id` | `TEXT` | `PRIMARY KEY` | e.g., `"INC-20261223-001"` |
+| `incident_id` | `TEXT` | `PRIMARY KEY` | e.g., `"INC-001"` |
 | `call_id` | `TEXT` | `NOT NULL UNIQUE` | Matches Module 1 `call_id` |
 | `hazard_type` | `TEXT` | `NOT NULL CHECK(hazard_type IN ('Fire','Medical','Flood','Gas Leak','Rescue','Other'))` | From Module 2 |
 | `location` | `TEXT` | `NULL` | Extracted landmark/address |
@@ -37,21 +37,21 @@ Core structured emergency record derived from Module 2 output + human override.
 | `final_severity` | `TEXT` | `NOT NULL CHECK(final_severity IN ('CRITICAL','HIGH','MEDIUM','LOW'))` | Starts = `predicted_severity`; updated on override |
 | `confidence` | `REAL` | `NOT NULL CHECK(confidence >= 0.0 AND confidence <= 1.0)` | From Module 2 |
 | `triage_latency_ms` | `REAL` | `NOT NULL DEFAULT 0.0` | Mapped from Module 2 `stage_latency_ms` |
-| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC timestamp |
+| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 local timestamp (IST, +05:30) |
 
 ### 1.3 `Audio_Transcripts`
 Stores raw offline speech-to-text output from Module 1 (1..* per Incident supported for follow-up chunks).
 
 | Column | SQLite Type | Constraints | Notes |
 | --- | --- | --- | --- |
-| `transcript_id` | `TEXT` | `PRIMARY KEY` | e.g., `"TRN-20261223-001"` |
+| `transcript_id` | `TEXT` | `PRIMARY KEY` | e.g., `"TRN-001"` |
 | `incident_id` | `TEXT` | `NOT NULL REFERENCES Incidents(incident_id)` | FK |
 | `detected_language` | `TEXT` | `NOT NULL` | ISO-639-1 (`en`, `hi`, `ta`, etc.) |
 | `transcript_text` | `TEXT` | `NOT NULL` | From Module 1 `transcript` |
 | `speech_segments_json` | `TEXT` | `NOT NULL` | JSON array from Module 1 `speech_segments` |
 | `stt_latency_ms` | `REAL` | `NOT NULL` | Mapped from Module 1 `stage_latency_ms` |
 | `audio_source` | `TEXT` | `NOT NULL DEFAULT 'wav'` | `'mic'` or `'wav'` |
-| `captured_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC timestamp |
+| `captured_at` | `TEXT` | `NOT NULL` | ISO-8601 local timestamp (IST, +05:30) |
 
 ### 1.4 `SOP_Documents`
 Metadata catalog for emergency SOPs indexed in local ChromaDB.
@@ -66,14 +66,14 @@ Metadata catalog for emergency SOPs indexed in local ChromaDB.
 | `checklist_steps_json` | `TEXT` | `NOT NULL` | JSON array of step strings |
 | `uploaded_by` | `TEXT` | `NULL REFERENCES Dispatchers(dispatcher_id)` | Null for seeded baseline SOPs |
 | `indexed_in_chroma` | `INTEGER` | `NOT NULL DEFAULT 1` | `1` = ready for RAG |
-| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC timestamp |
+| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 local timestamp (IST, +05:30) |
 
 ### 1.5 `Dispatch_Tickets`
 Operational ticket entity driving the Dispatcher HUD queue and Exp 5 state machine.
 
 | Column | SQLite Type | Constraints | Notes |
 | --- | --- | --- | --- |
-| `ticket_id` | `TEXT` | `PRIMARY KEY` | e.g., `"TKT-20261223-001"` |
+| `ticket_id` | `TEXT` | `PRIMARY KEY` | e.g., `"TKT-001"` |
 | `incident_id` | `TEXT` | `NOT NULL UNIQUE REFERENCES Incidents(incident_id)` | 1:1 with Incident |
 | `dispatcher_id` | `TEXT` | `NULL REFERENCES Dispatchers(dispatcher_id)` | Assigned/confirming operator |
 | `primary_sop_id` | `TEXT` | `NULL REFERENCES SOP_Documents(sop_id)` | Top matched SOP FK |
@@ -82,8 +82,8 @@ Operational ticket entity driving the Dispatcher HUD queue and Exp 5 state machi
 | `sop_verified` | `INTEGER` | `NOT NULL DEFAULT 0` | Guard for `Confirm & Dispatch` |
 | `total_latency_ms` | `REAL` | `NOT NULL DEFAULT 0.0` | End-to-end Module 1 + 2 latency |
 | `cad_exported_at` | `TEXT` | `NULL` | Timestamp of CAD JSON export |
-| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC timestamp |
-| `updated_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC timestamp |
+| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 local timestamp (IST, +05:30) |
+| `updated_at` | `TEXT` | `NOT NULL` | ISO-8601 local timestamp (IST, +05:30) |
 
 ### 1.6 `Audit_Logs`
 Immutable compliance trail for overrides, SOP verification, dispatches, exports, and Admin uploads.
@@ -97,7 +97,7 @@ Immutable compliance trail for overrides, SOP verification, dispatches, exports,
 | `previous_value` | `TEXT` | `NULL` | e.g., `'HIGH'` or `'Pending_Approval'` |
 | `new_value` | `TEXT` | `NULL` | e.g., `'CRITICAL'` or `'Dispatched'` |
 | `reason` | `TEXT` | `NULL` | Mandatory for `SEVERITY_OVERRIDE` |
-| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 UTC timestamp |
+| `created_at` | `TEXT` | `NOT NULL` | ISO-8601 local timestamp (IST, +05:30) |
 
 ---
 

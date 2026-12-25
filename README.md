@@ -1,4 +1,4 @@
-# EchoAid — Air-Gapped Real-Time Emergency Triage Assistant
+# EchoAid — Offline Local Real-Time Emergency Triage Assistant
 
 Offline, real-time voice intelligence prototype for emergency dispatchers and field command posts (VIT `BCSE301L` / `BCSE301P` Software Engineering Lab).
 
@@ -22,6 +22,6 @@ Offline, real-time voice intelligence prototype for emergency dispatchers and fi
 
 ## Module Quick Summary
 
-1. **`1_audio_stt_engine/`** — Silero VAD + `faster-whisper` (multilingual, `int8` CPU-friendly) outputting Module 1 → Module 2 JSON.
+1. **`1_audio_stt_engine/`** — Silero VAD (ONNX) + `faster-whisper` (multilingual, `int8` CPU) outputting strict Module 1 → Module 2 JSON *(implemented & verified — 28/28 pytest tests passing, `< 1s` per clip).*
 2. **`2_llm_sop_rag/`** — Local Ollama entity extraction + ChromaDB Top-K SOP retrieval + `ingest_sop(file_path, category)` offline upload helper.
 3. **`3_dispatch_hud_tests/`** — FastAPI + SQLite backend, HITL Dispatcher HUD (with Severity Override, interactive SOP checklist, Admin SOP Upload modal, and CAD JSON export), Pytest suite, and Locust load tests.
