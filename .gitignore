@@ -31,4 +31,5 @@ logs/
 *.mp3
 *.m4a
 !samples/*.wav
+!1_audio_stt_engine/samples/*.wav
 .env
