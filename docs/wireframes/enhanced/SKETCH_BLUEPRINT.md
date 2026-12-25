@@ -58,16 +58,16 @@ Draw the **inner mic icon** at the center first (vertical rounded capsule + `U` 
   2. **4 equal KPI boxes** across top (`25%` each):
      - `ACTIVE QUEUE` → `04` (`Sorted: CRITICAL → LOW`)
      - `PENDING APPROVAL` → `01` (`HITL review required (TKT-001)`)
-     - `AVG E2E LATENCY` → `1,627 ms` (`Target: < 2000 ms (int8)`) + **SLA ring gauge** (`81%` filled arc)
+     - `AVG E2E LATENCY` → `1,520 ms` (`Avg of TKT-001 & 002 (< 2000)`) + **SLA ring gauge** (`76%` filled arc)
      - `OFFLINE LOCAL NODE` → `OFFLINE LOCAL` (`100% on-device • SQLite 6 tbls`) + solid `LOCAL` pill
   3. **Left top (`~41%` body h) — Audio Intake Card:**
-     - Header bar: `AUDIO INTAKE | call_id: CALL-20261223-004 (TKT-004) | dur: 00:05 | detected_language: hi` + pill `Listening`.
+     - Header bar: `AUDIO INTAKE | call_id: CALL-004 (TKT-004) | dur: 00:05 | detected_language: hi` + pill `Listening`.
      - Sub-split: left `30%` = **Voice Ring** (mini-pills: `Idle`, `Listening` active solid, dashed `Transcribing`); right `70%` = buttons `● Stop / Mic` (solid), `Load .WAV Clip`, pill `lang: en / hi`, **Silero VAD Waveform** (vertical bars + playhead triangle at `00:03.42`), **2 `SPEECH_SEGMENTS` horizontal tracks** (`Caller` = solid blocks; `VAD Gate` = hatched blocks) with timestamps `00:00 | 00:03.42 | 00:05`.
   4. **Left middle (`~43%` body h) — Live Transcript Stream:**
      - Stacked bilingual cards with timestamps: `[00:00 – 00:03]` (`conf: 0.94 | lang: hi`, romanized Hindi, bold active border) and `[00:03 – 00:05]` (`conf: 0.91 | lang: en`).
      - Footer note: `emits Mod 1 JSON (call_id, transcript, detected_language, speech_segments, stage_latency_ms)`.
-  5. **Left bottom (`~14%` body h) — `stage_latency_ms` Breakdown Bar:**
-     - Single horizontal bar segmented: **■ Capture (`112 ms`)** | **▤ Silero VAD (`84 ms`)** | **□ faster-whisper ASR (`488.5 ms`)** + `684.5 / 2000 ms`.
+  5. **Left bottom (`~14%` body h) — `stage_latency_ms` Breakdown Bar (`CALL-004`):**
+     - Single horizontal bar segmented: **■ Capture (`94 ms`)** | **▤ Silero VAD (`68 ms`)** | **□ faster-whisper ASR (`380.0 ms`)** + `542.0 / 2000 ms`.
   6. **Right full height (`5/12`) — Priority Incident Queue (`Dispatch_Tickets`):**
      - Header + `SORT: SEV ↓`.
      - 2-row **tabbed state-filter bar** with inline counts for **all 7 states** (sums to 4): Row 1 `All (4)` (solid), `Pending_Approval (1)`, `SOP_Matched (1)`, `Listening (1)`; Row 2 (dashed) `Transcribing (0)`, `Extracting_Entities (0)`, `Dispatched (1)`, `Resolved (0)`.
@@ -78,8 +78,8 @@ Draw the **inner mic icon** at the center first (vertical rounded capsule + `U` 
 - **Inner Split:** Top **Context bar (`8%` h)** → Below it: **Left `7/12` (`58%` w)** | **Right `5/12` (`42%` w)**.
 - **Draw Order:**
   1. Outer shell (`[02] Ticket Review` solid active).
-  2. Context bar: `TKT-001 | Incidents.incident_id: INC-20261223-001 | call_id: CALL-20261223-001` + `STATE: Pending_Approval` pill.
-  3. **Left top (`~40%` body h) — Active Incident Card (`Incidents`):**
+  2. Context bar: `TKT-001 | Incidents.incident_id: INC-001 | call_id: CALL-001` + `STATE: Pending_Approval` pill.
+  3. **Left top (`~40%` body h) — Active Incident Card (`Incidents`, pill: `AI FIELDS LOCKED`):**
      - 4 equal entity tiles: `hazard_type` (`Fire`), `predicted_severity` (`HIGH (LOCKED)` solid pill), `confidence` (`0.92 (92%)`), `final_severity` (`CRITICAL*` solid pill, bold box).
      - `location:` row (`Block B, 2nd Floor, near Chemistry Lab`).
      - Dashed read-only box: `LINKED TRANSCRIPT SNIPPET (Audio_Transcripts • read-only)`.
@@ -117,13 +117,13 @@ Draw the **inner mic icon** at the center first (vertical rounded capsule + `U` 
 - **Draw Order:**
   1. Outer shell (`[04] SOP Upload` solid active) + faint 3-column background rectangles.
   2. Centered modal box + header: `Upload & Index Emergency SOP (Offline Local Store)`, subtitle `ingest_sop(file_path, category) → ChromaDB + SQLite SOP_Documents + Audit_Logs (SOP_UPLOADED)`, solid pill `■ ROLE GATE: ADMIN`, close `X`.
-  3. **Left top:** Large dashed dropzone `[^] DROP LOCAL .TXT OR .PDF SOP FILE HERE` + solid pill `SELECTED: SOP_ChemSpill_v2.pdf (420 KB)`.
-  4. **Left middle:** Form grid (`SOP TITLE *`, `CATEGORY *` dropdown, `SOP ID`, `VERSION`, checked box `Auto-extract checklist steps`).
+  3. **Left top:** Large dashed dropzone `[^] DROP LOCAL .TXT OR .PDF SOP FILE HERE` + solid pill `SELECTED: SOP_GasFume_v2.pdf (420 KB)`.
+  4. **Left middle:** Form grid (`SOP TITLE *` `"Gas Leak & Lab Fume Containment Protocol"`, `CATEGORY *` `Gas Leak` dropdown, `SOP ID` `SOP-GAS-02`, `VERSION`, checked box `Auto-extract checklist steps`).
   5. **Left bottom:** **Inline Local ChromaDB Indexing Status Card**:
      - 3-step horizontal flow: `1. Idle` (dashed) → **`2. Chunking & Embedding Locally`** (solid black) → `3. Indexed` (dashed).
      - **Hatched progress bar** (~71% filled, `Chunks: 10 / 14 • 380 ms elapsed`).
      - Dashed completion preview: `[OK] ON COMPLETION: indexed_in_chroma = 1 | Audit_Logs action = 'SOP_UPLOADED', uploaded_by = 'DSP-001'`.
-  6. **Right full height:** `SOP_DOCUMENTS (10 Indexed Offline)` table with black header row (`FILENAME | CATEGORY | CHUNKS | STATUS`) and 7 rows (6 `Indexed` + active bold `SOP_ChemSpill_v2.pdf` `10/14` solid pill `Indexing`).
+  6. **Right full height:** `SOP_DOCUMENTS (10 Indexed Offline)` table with black header row (`FILENAME | CATEGORY | CHUNKS | STATUS`) and 7 rows (6 `Indexed` + active bold `SOP_GasFume_v2.pdf` `10/14` solid pill `Indexing`).
   7. Modal footer: `Cancel` (secondary) | `Indexing... (10/14)` (hatched/dashed disabled while mid-indexing!).
 
 ---
